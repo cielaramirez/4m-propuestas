@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { CONFIG } from '../../config/demo.config'
 import { SEGMENTOS, TEXTO_PODEROSA, type DirectoraBdm, type EstadoPoderosa } from '../../config/directorio-bdm.data'
 import { navegar, RUTAS } from '../../state/router'
-import { Anillo, Avatar, Semaforo, Tag } from '../mis-grupos/comun'
+import { Anillo, Avatar, BarraNegocio, Semaforo, Tag } from '../mis-grupos/comun'
+import { dinero } from '../../domain/format'
 import type { Tono } from '../../config/mi-grupo.data'
 import {
   EnlaceDemoVacia,
@@ -273,8 +274,39 @@ export function DirectorioBdmD() {
   )
 }
 
-/** Perfil desplegable: las dimensiones de la directora y la entrada a su vista (impostación). */
-export function PerfilD({ d }: { d: DirectoraBdm }) {
+const avance = (real: number, meta: number) => (meta ? Math.min(100, Math.round((real / meta) * 100)) : 0)
+
+/** Metas de la campaña con barra de avance vs proyección (mismo patrón que Mis Directoras). */
+function MetasDirectora({ d }: { d: DirectoraBdm }) {
+  const filas = [
+    { etiqueta: 'Venta GP', m: d.metas.ventaGP, esDinero: true },
+    { etiqueta: 'Activas', m: d.metas.activas },
+    { etiqueta: 'Primeros pedidos', m: d.metas.pped },
+    { etiqueta: 'Reactivas', m: d.metas.reactivas },
+    { etiqueta: 'Retenidas', m: d.metas.retenidas },
+  ]
+  return (
+    <div className="dimension">
+      <span className="dimension__titulo">Metas · avance vs proyección</span>
+      {filas.map(({ etiqueta, m, esDinero }) => (
+        <div key={etiqueta} className="meta">
+          <span className="meta__etiqueta">{etiqueta}</span>
+          <BarraNegocio valor={avance(m.real, m.meta)} feedback={m.real >= m.meta ? 'success' : 'default'} />
+          <span className="meta__valor" aria-label={`${etiqueta}: ${esDinero ? dinero(m.real) : m.real} de ${esDinero ? dinero(m.meta) : m.meta}`}>
+            {esDinero ? dinero(m.real) : m.real}
+            <span>/{esDinero ? dinero(m.meta) : m.meta}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/**
+ * Perfil desplegable: las dimensiones de la directora y la entrada a su vista (impostación).
+ * `conMetas` suma el bloque de metas de la campaña (lo usa la Opción 5).
+ */
+export function PerfilD({ d, conMetas = false }: { d: DirectoraBdm; conMetas?: boolean }) {
   const nombre = d.nombre.split(' ')[0]
   return (
     <div className="directora__perfil">
@@ -311,6 +343,7 @@ export function PerfilD({ d }: { d: DirectoraBdm }) {
           </div>
         </div>
       </div>
+      {conMetas && <MetasDirectora d={d} />}
       <p className="dimension__ayuda op4__relacion">
         {d.estatus === 'JNR' ? 'Directora Junior' : 'Directora Senior'} · {d.relacion} de {d.de} · Cód. {d.codigo}
       </p>

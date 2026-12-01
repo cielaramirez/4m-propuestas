@@ -19,7 +19,7 @@ import { PerfilD, tonoCuadrante } from './DirectorioBdmD'
  * · Segmentador de la Opción 1: buscador por nombre o código, "Filtrar" y chips de segmento combinables (intersección).
  * · Cards de la Opción 4, pero cada directora en su propia card: cabecera compacta (semáforo, avatar,
  *   nombre, Nueva/Formadora, cuadrante) que se despliega con Cuadrante, Enganche PAR, Líder Poderosa,
- *   Segmentos y el botón para entrar a su vista (impostación). Sin contacto.
+ *   Segmentos, sus metas de la campaña (avance vs proyección) y el botón para entrar a su vista (impostación). Sin contacto.
  * · Una sola card abierta a la vez para que la lista no se alargue.
  */
 export function DirectorioBdmE() {
@@ -140,7 +140,7 @@ export function DirectorioBdmE() {
                       <fry-icon name={abiertaEsta ? 'chevron-up-outline' : 'chevron-down-outline'} size="20" />
                     </button>
 
-                    {abiertaEsta && <PerfilD d={d} />}
+                    {abiertaEsta && <PerfilD d={d} conMetas />}
                   </li>
                 )
               })}
