@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CONFIG } from '../../config/demo.config'
 import { SEGMENTOS } from '../../config/directorio-bdm.data'
-import { Avatar, Semaforo } from '../mis-grupos/comun'
+import { Semaforo } from '../mis-grupos/comun'
 import {
   EnlaceDemoVacia,
   etiquetaDe,
@@ -17,8 +17,8 @@ import { PerfilD, tonoCuadrante } from './DirectorioBdmD'
 /**
  * Opción 5 · Fusión de la Opción 1 y la Opción 4.
  * · Segmentador de la Opción 1: buscador por nombre o código, "Filtrar" y chips de segmento combinables (intersección).
- * · Cards de la Opción 4, pero cada directora en su propia card: cabecera compacta (semáforo, avatar,
- *   nombre, Nueva/Formadora, cuadrante) que se despliega con Cuadrante, Enganche PAR, Líder Poderosa,
+ * · Cards de la Opción 4, pero cada directora en su propia card: cabecera compacta (semáforo,
+ *   nombre, Nueva/Formadora, cuadrante; sin avatar ni status/código, que ya salen al desplegar) que se despliega con Cuadrante, Enganche PAR, Líder Poderosa,
  *   Segmentos, sus metas de la campaña (avance vs proyección) y el botón para entrar a su vista (impostación). Sin contacto.
  * · Una sola card abierta a la vez para que la lista no se alargue.
  */
@@ -123,16 +123,12 @@ export function DirectorioBdmE() {
                       onClick={() => setAbierta(abiertaEsta ? null : d.codigo)}
                     >
                       <Semaforo tono={tonoCuadrante(d.cuadrante)} />
-                      <Avatar nombre={d.nombre} nivel={d.estatus} />
                       <span className="fila-persona__info">
                         <b>
                           {d.nombre}
                           {d.nueva && <span className="generacion">Nueva</span>}
                           {d.potencialFormadora && <span className="generacion generacion--formadora">Formadora</span>}
                         </b>
-                        <span>
-                          {d.estatus} · Cód. {d.codigo}
-                        </span>
                       </span>
                       <span className={`cuadrante tag-fry--${INTENT_CUADRANTE[d.cuadrante]}`} aria-label={`Cuadrante ${d.cuadrante}`}>
                         {d.cuadrante}
