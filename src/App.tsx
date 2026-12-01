@@ -20,6 +20,7 @@ import { DirectorioBdm } from './screens/bdm/DirectorioBdm'
 import { DirectorioBdmB } from './screens/bdm/DirectorioBdmB'
 import { DirectorioBdmC } from './screens/bdm/DirectorioBdmC'
 import { DirectorioBdmD } from './screens/bdm/DirectorioBdmD'
+import { DirectorioBdmE } from './screens/bdm/DirectorioBdmE'
 import { useOpcion } from './screens/bdm/opcion'
 import { BarraImpostacion, Impostacion } from './screens/bdm/Impostacion'
 import { ChatPrograma } from './screens/ChatPrograma'
@@ -123,5 +124,6 @@ function MisGruposBdm() {
   if (opcion === 2) return <DirectorioBdmB />
   if (opcion === 3) return <DirectorioBdmC />
   if (opcion === 4) return <DirectorioBdmD />
+  if (opcion === 5) return <DirectorioBdmE />
   return <DirectorioBdm />
 }

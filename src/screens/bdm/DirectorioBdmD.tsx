@@ -33,7 +33,7 @@ const LENTES = [
 type Lente = (typeof LENTES)[number]['id']
 
 /** Qué significa cada cuadrante (fórmula MRM × PPED). */
-const LECTURA: Record<DirectoraBdm['cuadrante'], string> = {
+export const LECTURA: Record<DirectoraBdm['cuadrante'], string> = {
   A: 'Cumple MRM y primeros pedidos',
   B: 'Cumple MRM · le faltan primeros pedidos',
   C: 'Cumple primeros pedidos · le falta MRM',
@@ -41,7 +41,7 @@ const LECTURA: Record<DirectoraBdm['cuadrante'], string> = {
 }
 
 const RANGO_PODEROSA: Record<EstadoPoderosa, number> = { proyecta: 0, 'en-camino': 1, 'no-proyecta': 2 }
-const tonoCuadrante = (c: string): Tono => (c === 'A' ? 'ok' : c === 'D' ? 'peligro' : 'alerta')
+export const tonoCuadrante = (c: string): Tono => (c === 'A' ? 'ok' : c === 'D' ? 'peligro' : 'alerta')
 
 function ordenar(lista: DirectoraBdm[], lente: Lente): DirectoraBdm[] {
   const arr = [...lista]
@@ -274,7 +274,7 @@ export function DirectorioBdmD() {
 }
 
 /** Perfil desplegable: las dimensiones de la directora y la entrada a su vista (impostación). */
-function PerfilD({ d }: { d: DirectoraBdm }) {
+export function PerfilD({ d }: { d: DirectoraBdm }) {
   const nombre = d.nombre.split(' ')[0]
   return (
     <div className="directora__perfil">

@@ -700,3 +700,34 @@
 .op4 .directora--abierta .avatar-fry {
   background: #fff;
 }
+
+/* ---------- Opción 5 · segmentador de la Opción 1 + cards desplegables de la Opción 4 ---------- */
+.op5__card {
+  overflow: hidden;
+  border: 1px solid #d2d2d4;
+  border-radius: 16px;
+  background: #fff;
+}
+.op5__card:last-child {
+  border-bottom: 1px solid #d2d2d4;
+}
+.op5__card .directora__cabecera {
+  padding: 14px 16px;
+  text-align: left;
+}
+.op5__card .directora__cabecera:focus-visible {
+  outline: 2px solid var(--c-naranja);
+  outline-offset: -2px;
+}
+.op5__card.directora--abierta {
+  border-color: #bdbdc0;
+}
+.op5__card.directora--abierta .avatar-fry {
+  background: #fff;
+}
+.op5 .fila-persona__info > b {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}

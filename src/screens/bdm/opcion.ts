@@ -6,6 +6,7 @@ export const OPCIONES = [
   { id: 2, titulo: 'Opción 2', detalle: 'Segmentos en tarjetas + lista compacta' },
   { id: 3, titulo: 'Opción 3', detalle: 'Editorial con Brandbook + cuadrícula' },
   { id: 4, titulo: 'Opción 4', detalle: 'Patrón Equipo: resumen que filtra + lentes' },
+  { id: 5, titulo: 'Opción 5', detalle: 'Fusión: segmentador de la 1 + cards desplegables de la 4' },
 ] as const
 
 export type OpcionId = (typeof OPCIONES)[number]['id']
@@ -16,7 +17,7 @@ const avisos = new Set<() => void>()
 function leer(): OpcionId {
   try {
     const v = Number(localStorage.getItem(CLAVE))
-    return v === 2 || v === 3 || v === 4 ? v : 1
+    return v === 2 || v === 3 || v === 4 || v === 5 ? v : 1
   } catch {
     return 1
   }
